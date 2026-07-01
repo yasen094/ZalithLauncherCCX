@@ -11,6 +11,7 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.movtery.zalithlauncher.R
 import com.movtery.zalithlauncher.feature.mod.ModUtils
+import com.movtery.zalithlauncher.feature.mod.ModIconExtractor
 import com.movtery.zalithlauncher.ui.subassembly.filelist.FileRecyclerAdapter.OnMultiSelectListener
 import com.movtery.zalithlauncher.utils.stringutils.StringFilter.Companion.containsSubstring
 import java.io.File
@@ -146,7 +147,8 @@ class FileRecyclerViewCreator(
             return if (file.isFile) {
                 when (fileIcon) {
                     FileIcon.MOD -> if (file.name.endsWith(ModUtils.JAR_FILE_SUFFIX)) {
-                        ContextCompat.getDrawable(context, R.drawable.ic_java)
+                        ModIconExtractor.extractIcon(context, file)
+                            ?: ContextCompat.getDrawable(context, R.drawable.ic_java)
                     } else if (file.name.endsWith(ModUtils.DISABLE_JAR_FILE_SUFFIX)) {
                         ContextCompat.getDrawable(context, R.drawable.ic_disabled)
                     } else {
